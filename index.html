@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda Cultural de Soledade 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f3f5f4;--card:#ffffff;--ink:#17302f;--muted:#5a6f6d;--line:#d4dedc;
+  --agate:#6b4e8a;--honey:#d9a441;--teal:#2f6f6a;--soft:#e4ebe9;
+  color-scheme:light;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101c1c;--card:#172726;--ink:#e8f0ee;--muted:#9bb0ad;--line:#2b403e;
+    --agate:#b99bdc;--honey:#e6b95a;--teal:#6fc0b8;--soft:#1f3231;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101c1c;--card:#172726;--ink:#e8f0ee;--muted:#9bb0ad;--line:#2b403e;
+  --agate:#b99bdc;--honey:#e6b95a;--teal:#6fc0b8;--soft:#1f3231;color-scheme:dark;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}
+header.hero{
+  padding:56px 20px 40px;color:#fff;
+  background:
+    repeating-radial-gradient(ellipse 140% 90% at 85% 120%,
+      #2c2146 0 14px,#6b4e8a 14px 26px,#c9b3e6 26px 32px,#f1eaf8 32px 38px,#d9a441 38px 44px,#8a5a2b 44px 56px,#2f6f6a 56px 70px);
+}
+.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+header.hero{background:linear-gradient(135deg,#1d1633,#2b4a54 70%,#2f6f6a);position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-30px;bottom:-44px;width:min(62vw,430px);height:auto}
+@media(max-width:560px){.hero svg{opacity:.4;width:80vw;right:-60px}}
+.hero h1{margin:0 0 10px;font-weight:800;font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.02;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(20,10,40,.55)}
+.hero p{margin:0;max-width:34em;font-size:1.05rem;text-shadow:0 1px 12px rgba(20,10,40,.7)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+h2.month{margin:34px 0 8px;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.ev{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.date{text-align:center;border-radius:10px;padding:8px 4px;background:var(--soft);align-self:start}
+.date b{display:block;font-size:1.45rem;line-height:1.1;font-weight:800}
+.date span{font-size:.78rem;color:var(--muted)}
+.ev h3{margin:0 0 2px;font-size:1.08rem;font-weight:600;line-height:1.3}
+.meta{margin:0;color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;margin-top:6px;margin-right:6px;font-size:.8rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.tag.ok{color:var(--teal);border-color:var(--teal)}
+.tag.tbc{color:var(--agate);border-color:var(--agate)}
+.empty{padding:28px 0;color:var(--muted)}
+.ev.fer h3{font-weight:400;color:var(--muted)}
+.fonte{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.fonte a,.info a{color:var(--teal)}
+.info ul{margin:0 0 10px;padding-left:20px}
+.info li{margin:6px 0}
+.date.fer{background:transparent;border:1px solid var(--line)}
+.pills{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.pills legend{font-size:.9rem;font-weight:600;padding:0;margin-bottom:8px}
+.pills legend small{font-weight:400;color:var(--teal)}
+.pills label{position:relative;display:block;font-weight:600}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--bg);cursor:pointer}
+.pills input:checked+span{background:var(--agate);border-color:var(--agate);color:#fff}
+.pills input:focus-visible+span{outline:3px solid var(--honey);outline-offset:2px}
+.note{margin-top:26px;padding:14px 16px;border-left:4px solid var(--honey);background:var(--soft);border-radius:0 10px 10px 0;font-size:.92rem}
+details{margin-top:34px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+summary{cursor:pointer;padding:14px 16px;font-weight:600}
+form{display:grid;gap:12px;padding:0 16px 16px}
+label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+input,select{font:400 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row{grid-template-columns:1fr}.ev{grid-template-columns:62px 1fr}}
+button.add{justify-self:start;border:0;background:var(--agate);color:#fff;font:600 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 18px;border-radius:8px;cursor:pointer}
+#msg{min-height:1.2em;font-size:.9rem;color:var(--teal)}
+</style>
+</head>
+<body>
+<header class="hero"><svg viewBox="0 0 400 360" aria-hidden="true" focusable="false">
+<g transform="translate(210 200) rotate(-12)">
+<ellipse rx="170" ry="140" fill="#3a2a5c"/><ellipse rx="156" ry="127" fill="#8b6bb5"/><ellipse rx="142" ry="114" fill="#e9dff5"/><ellipse rx="130" ry="103" fill="#c79a3d"/><ellipse rx="118" ry="92" fill="#f4e7c8"/><ellipse rx="106" ry="82" fill="#5a3d86"/><ellipse rx="94" ry="72" fill="#d9c7ee"/><ellipse rx="82" ry="62" fill="#2f6f6a"/><ellipse rx="70" ry="52" fill="#1e1536"/>
+<g stroke="#efe6f9" stroke-width="1.5" stroke-linejoin="round">
+<polygon points="-62,30 -56,6 -46,36" fill="#9c78c9"/><polygon points="-50,42 -38,-10 -26,42" fill="#b99bdc"/><polygon points="-30,46 -12,-32 6,46" fill="#9c78c9"/><polygon points="0,48 18,-20 34,48" fill="#c9b3e6"/><polygon points="24,46 40,0 54,46" fill="#8b6bb5"/>
+</g></g>
+<g transform="translate(72 84)" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-linejoin="round">
+<polygon points="-36,-12 -22,-30 22,-30 36,-12 0,40" fill="#7fd4cb"/><polygon points="-36,-12 36,-12 0,40" fill="#2f9a90" fill-opacity=".55"/><polyline points="-22,-30 -10,-12 0,-30 10,-12 22,-30" fill="none"/><polyline points="-10,-12 0,40 10,-12" fill="none"/>
+</g>
+</svg><div class="in">
+  <h1>Agenda Cultural de Soledade 2027</h1>
+  <p>Feiras, encontros e tradições da Capital Nacional das Pedras Preciosas, mês a mês.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="bar"><div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div></div>
+  <div id="list" aria-live="polite"></div>
+
+  <p class="note">Datas marcadas como “a confirmar” ainda não foram divulgadas oficialmente. Confira sempre no site da Prefeitura de Soledade antes de se programar.</p>
+
+  <section class="info" aria-labelledby="ct">
+    <h2 class="month" id="ct">Informações e contatos</h2>
+    <ul>
+      <li><a href="https://www.soledade.rs.gov.br" target="_blank" rel="noopener noreferrer">Prefeitura Municipal de Soledade</a>: Av. Júlio de Castilhos, 898. Telefone <a href="tel:+555433819000">(54) 3381-9000</a></li>
+      <li>Museu das Pedras Preciosas e Mineralogia Egisto Dal Santo (agendamento de visitas): <a href="tel:+555433819066">(54) 3381-9066</a></li>
+      <li><a href="https://www.exposol.com.br/fale-conosco/" target="_blank" rel="noopener noreferrer">Exposol: fale conosco</a></li>
+    </ul>
+    <p class="fonte">Os telefones vêm de cadastros públicos na internet e podem ter mudado. Confirme no site da prefeitura antes de ligar.</p>
+  </section>
+
+  <details>
+    <summary>Conhece um evento que não está aqui? Adicione</summary>
+    <form id="f">
+      <label>Nome do evento <input id="t" required maxlength="90"></label>
+      <div class="row">
+        <label>Data de início <input id="d1" type="date" min="2027-01-01" max="2027-12-31" required></label>
+        <label>Data de término (opcional) <input id="d2" type="date" min="2027-01-01" max="2027-12-31"></label>
+      </div>
+      <div class="row">
+        <label style="grid-column:1/-1">Local <input id="l" maxlength="70" placeholder="Ex.: Parque Centenário Rui Ortiz"></label>
+        <fieldset class="pills" id="cats"><legend>Categoria <small id="sug"></small></legend>
+          <label><input type="radio" name="cat" value="Pedras"><span>Pedras</span></label>
+          <label><input type="radio" name="cat" value="Tradição"><span>Tradição</span></label>
+          <label><input type="radio" name="cat" value="Motos"><span>Motos</span></label>
+          <label><input type="radio" name="cat" value="Música"><span>Música</span></label>
+          <label><input type="radio" name="cat" value="Religioso"><span>Religioso</span></label>
+          <label><input type="radio" name="cat" value="Cidade" checked><span>Cidade</span></label>
+        </fieldset>
+      </div>
+      <button class="add" type="submit">Adicionar à agenda</button>
+      <div id="msg" role="status"></div>
+    </form>
+  </details>
+</main>
+
+<script>
+var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var BASE=[
+  {t:"23º Sul & Motos – Encontro Sul-Americano de Motociclistas",s:"2027-03-17",e:"2027-03-21",c:"Motos",l:"Soledade",st:"ok",src:"Site da Prefeitura de Soledade",u:"https://www.soledade.rs.gov.br/eventos/230-sul-motos-encontro-sul-americano-de-motociclistas"},
+  {t:"Aniversário de Soledade (feriado municipal)",s:"2027-03-29",c:"Feriado",h:"Feriado municipal",l:"",st:"ok",src:"Calendário de feriados (confirmar na prefeitura)",u:"https://www.proximoferiado.net/feriados/rs/soledade/2027"},
+  {t:"Exposol 2027 – Feira Internacional de Pedras Preciosas (edição de 25 anos)",s:"2027-04-29",e:"2027-05-02",c:"Pedras",l:"Parque de Eventos Centenário Rui Ortiz",st:"ok",src:"Exposol (site oficial)",u:"https://www.exposol.com.br/feira/"},
+  {t:"Semana Farroupilha (programação em CTGs e escolas)",s:"2027-09-14",e:"2027-09-20",c:"Tradição",l:"Soledade",st:"tbc"},
+  {t:"Dia do Gaúcho – Revolução Farroupilha",s:"2027-09-20",c:"Tradição",h:"Feriado estadual (RS)",l:"Soledade",st:"ok"},
+  {t:"27º Rodeio Crioulo do CTG Herança Crioula",s:"2027-01-22",e:"2027-01-24",c:"Tradição",l:"Parque de Eventos Centenário Rui Ortiz",st:"ok",src:"FestMaps",u:"https://festmaps.com.br/eventos/27o-rodeio-crioulo/"},
+  {t:"Acampa 2027 – Igreja Batista Independente de Soledade",s:"2027-02-06",e:"2027-02-09",c:"Religioso",l:"",st:"ok",src:"Smart Evento",u:"https://www.smartevento.com.br/pagina/evento/acampa2027"},
+  {t:"Pré-Assembleia 2027 (19h30 às 23h30)",s:"2027-02-19",c:"Cidade",l:"Soledade",st:"ok",src:"Sympla",u:"https://www.sympla.com.br/evento/pre-assembleia-2027-soledade-rs/3656938"},
+  {t:"Confraternização Universal",s:"2027-01-01",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Carnaval",s:"2027-02-08",e:"2027-02-09",c:"Feriado",h:"Ponto facultativo",l:"",st:"ok"},
+  {t:"Sexta-feira Santa",s:"2027-03-26",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Páscoa",s:"2027-03-28",c:"Feriado",h:"Data comemorativa",l:"",st:"ok"},
+  {t:"Tiradentes",s:"2027-04-21",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Dia do Trabalho",s:"2027-05-01",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Dia das Mães",s:"2027-05-09",c:"Feriado",h:"Data comemorativa",l:"",st:"ok"},
+  {t:"Corpus Christi",s:"2027-05-27",c:"Feriado",h:"Ponto facultativo",l:"",st:"ok"},
+  {t:"Dia dos Pais",s:"2027-08-08",c:"Feriado",h:"Data comemorativa",l:"",st:"ok"},
+  {t:"Independência do Brasil",s:"2027-09-07",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Nossa Senhora Aparecida e Dia das Crianças",s:"2027-10-12",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Finados",s:"2027-11-02",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Proclamação da República",s:"2027-11-15",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Consciência Negra",s:"2027-11-20",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"},
+  {t:"Natal",s:"2027-12-25",c:"Feriado",h:"Feriado nacional",l:"",st:"ok"}
+];
+var extra=[],filtro="Todos";
+try{extra=JSON.parse(localStorage.getItem("agenda-extra")||"[]")}catch(e){extra=[]}
+
+function dia(iso){return +iso.slice(8,10)}
+function mes(iso){return +iso.slice(5,7)-1}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function quando(ev){
+  if(ev.tbd)return ev.tbd;
+  if(!ev.e||ev.e===ev.s)return dia(ev.s)+" de "+MESES[mes(ev.s)];
+  if(mes(ev.s)===mes(ev.e))return dia(ev.s)+" a "+dia(ev.e)+" de "+MESES[mes(ev.s)];
+  return dia(ev.s)+" de "+MESES[mes(ev.s)]+" a "+dia(ev.e)+" de "+MESES[mes(ev.e)];
+}
+function todos(){return BASE.concat(extra).sort(function(a,b){return a.s<b.s?-1:a.s>b.s?1:0})}
+
+function chips(){
+  var cats=["Todos"];
+  todos().forEach(function(e){if(cats.indexOf(e.c)<0)cats.push(e.c)});
+  var box=document.getElementById("chips");box.innerHTML="";
+  cats.forEach(function(c){
+    var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=c;
+    b.setAttribute("aria-pressed",c===filtro);
+    b.onclick=function(){filtro=c;chips();lista()};
+    box.appendChild(b);
+  });
+}
+function lista(){
+  var h="",atual=-1,n=0;
+  todos().forEach(function(e){
+    if(filtro!=="Todos"&&e.c!==filtro)return;
+    n++;
+    var m=mes(e.s);
+    if(m!==atual){atual=m;h+='<h2 class="month">'+MESES[m].charAt(0).toUpperCase()+MESES[m].slice(1)+'</h2>'}
+    var fer=e.c==="Feriado";
+    h+='<article class="ev'+(fer?" fer":"")+'"><div class="date'+(fer?" fer":"")+'"><b>'+(e.tbd?"?":dia(e.s))+'</b><span>'+MESES[m].slice(0,3)+'</span></div><div>'
+      +'<h3>'+esc(e.t)+'</h3><p class="meta">'+esc(quando(e))+(e.l?" · "+esc(e.l):"")+'</p>'
+      +'<span class="tag '+(e.h?"":(e.st==="tbc"?"tbc":"ok"))+'">'+(e.h||(e.st==="tbc"?"A confirmar":"Data divulgada"))+'</span>'
+      +(fer?"":'<span class="tag">'+esc(e.c)+'</span>')+(e.u?'<p class="fonte">Fonte: <a href="'+e.u+'" target="_blank" rel="noopener noreferrer">'+esc(e.src||"link")+'</a></p>':'')+'</div></article>';
+  });
+  document.getElementById("list").innerHTML=n?h:'<p class="empty">Nenhum evento nesta categoria ainda.</p>';
+}
+document.getElementById("f").onsubmit=function(ev){
+  ev.preventDefault();
+  var s=document.getElementById("d1").value,e=document.getElementById("d2").value;
+  if(e&&e<s){document.getElementById("msg").textContent="A data de término precisa ser depois do início.";return}
+  extra.push({t:document.getElementById("t").value.trim(),s:s,e:e||"",c:(document.querySelector('input[name="cat"]:checked')||{value:"Cidade"}).value,l:document.getElementById("l").value.trim(),st:"tbc"});
+  try{localStorage.setItem("agenda-extra",JSON.stringify(extra))}catch(x){}
+  this.reset();escolhida=false;document.getElementById("sug").textContent="";filtro="Todos";chips();lista();
+  document.getElementById("msg").textContent="Evento adicionado como “a confirmar”.";
+};
+var REGRAS=[[/moto|motoclube|biker/i,"Motos"],[/igreja|acampa|acampamento|culto|missa|paróquia|paroquia|batista|retiro/i,"Religioso"],[/pedra|gema|ágata|agata|joia|joias|mineral|exposol/i,"Pedras"],[/ctg|gaúcho|gaucho|farroupilha|rodeio|tradição|tradicao|chimarrão|payada|invernada/i,"Tradição"],[/show|banda|música|musica|festival|coral|orquestra|samba|sertanejo/i,"Música"],[/aniversário|aniversario|prefeitura|feira|desfile|natal|festa/i,"Cidade"]];
+var escolhida=false;
+document.querySelectorAll('input[name="cat"]').forEach(function(r){
+  r.addEventListener("change",function(){escolhida=true;document.getElementById("sug").textContent=""});
+});
+document.getElementById("t").addEventListener("input",function(){
+  if(escolhida)return;
+  for(var i=0;i<REGRAS.length;i++){
+    if(REGRAS[i][0].test(this.value)){
+      var r=document.querySelector('input[name="cat"][value="'+REGRAS[i][1]+'"]');
+      if(r){r.checked=true;document.getElementById("sug").textContent="(sugerida, toque para trocar)"}
+      return;
+    }
+  }
+});
+document.getElementById("d1").addEventListener("change",function(){document.getElementById("d2").min=this.value});
+chips();lista();
+</script>
+</body>
+</html>
